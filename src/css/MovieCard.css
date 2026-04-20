@@ -1,0 +1,189 @@
+.movie-card {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: #1a1a1a;
+  transition: transform 0.2s;
+  /*transition: 0.3s; /* Tiempo de la animación */
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  color: #ffffffde;
+
+  max-width: 350px; /* Aquí controlas el máximo de cada película */
+  margin: 0 auto;   /* Para que se centren si sobra espacio */
+}
+
+.movie-card:hover {
+  /* transform: translateY(-5px); */
+  transform: translateY(-5px) scale(1.1); /* Movimiento y zoom al tocar */
+  box-shadow: 0 15px 40px rgba(229, 9, 20, 0.4); /* Sombra brillante */
+}
+
+.movie-poster {
+  position: relative;
+  aspect-ratio: 2/3;
+  width: 100%;
+  
+}
+
+.movie-poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+
+
+.movie-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.1),
+    rgba(0, 0, 0, 0.8)
+  );
+  opacity: 0;
+  transition: opacity 0.2s;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1rem;
+}
+
+.movie-card:hover .movie-overlay {
+  opacity: 1;
+}
+
+.favorite-btn {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  color: white;
+  font-size: 1.5rem;
+  padding: 0.5rem;
+  background-color: rgba(0, 0, 0, 0.5);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s;
+}
+
+.favorite-btn:hover {
+  background-color: rgba(0, 0, 0, 0.8);
+}
+
+.favorite-btn.active {
+  color: #ff4757;
+}
+
+.rating-select {
+  background-color: rgba(0, 0, 0, 0.7);
+  color: white;
+  border: none;
+  padding: 0.5rem;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-top: 0.5rem;
+}
+
+.movie-info {
+  padding: 1rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.movie-info h3 {
+  font-size: 1rem;
+  margin: 0;
+}
+
+.movie-info p {
+  color: #999;
+  font-size: 0.9rem;
+}
+
+.user-rating {
+  color: #ffd700;
+  font-size: 0.9rem;
+  margin-top: auto;
+}
+
+@media (max-width: 768px) {
+  .movie-card {
+    font-size: 0.9rem;
+  }
+
+  .movie-info {
+    padding: 0.75rem;
+  }
+
+  .favorite-btn {
+    width: 32px;
+    height: 32px;
+    font-size: 1.2rem;
+  }
+}
+
+/* Si el sistema/navegador está en Modo Oscuro */
+/* @media (prefers-color-scheme: light) {
+  body {
+    color: black;
+    background-color: white;
+  }
+} */
+
+
+/* El contenedor debe ser relativo */
+[data-tooltip] {
+  position: relative;
+  cursor: help;
+}
+
+/* Escondemos el tooltip por defecto */
+[data-tooltip]::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: 50%;
+  /* top: 20px; */
+  /* left: 50%; */
+  /* transform: translateX(-50%); */
+  left: 5px;
+  right: 5px;
+  top: 15%;
+  transform: translateY(-90%); /* Solo centrado vertical */
+  
+  /* 2. Ajustes de texto */
+  text-align: center;
+  white-space: normal;
+  word-wrap: break-word;
+
+   /* 3. Estética */
+  /* background-color: rgba(0, 0, 0, 0.85); */
+  color: white;
+  padding: 10px 5px;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  z-index: 10;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+/* Lo mostramos al hacer hover */
+[data-tooltip]:hover::after {
+  opacity: 1;
+  /* visibility: visible; */
+  transform: translateY(0); /* Posición final */
+  transition: transform 0.4s ease-out, opacity 0.4s ease-out;
+  transition-delay: 0.2s; /* Ligero retraso para efecto escalonado */
+
+}
