@@ -1,3 +1,21 @@
+# Movies App
+Website. List and search for a popular movies with React JS using TheMovieDB.org API
+Reference: https://www.youtube.com/watch?v=G6D9cBaLViA
+
+## Technologies
+React, JavaScript, HTML CSS
+
+### Techniques
+React: 
+* Router DOM
+* Route Loader
+* useState
+* useContext
+JS API:
+* fetch
+* async/await
+
+
 # React + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.

@@ -67,6 +67,7 @@ function Home() {
 
     const handleSearchSubmit = async (event) => {
         event.preventDefault();
+
         //const query = event.target.elements.search.value;
         console.log('Search query:', searchQuery);
         

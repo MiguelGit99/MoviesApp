@@ -11,16 +11,10 @@ export const useMovieContext = () => {
 };
 
 export const MovieProvider = ({ children }) => {
-    const [favorites, setFavorites] = useState([])
-
-    useEffect(() => {
+    const [favorites, setFavorites] = useState(() => {
         const savedFavorites = localStorage.getItem('favorites');
-        if (savedFavorites) {
-            setFavorites(JSON.parse(savedFavorites));
-        }
-        //localStorage.setItem('favorites', JSON.stringify(favorites));
-    }, []);
-
+        return savedFavorites ? JSON.parse(savedFavorites) : [];
+    });
 
     useEffect(() => {
         localStorage.setItem('favorites', JSON.stringify(favorites));
